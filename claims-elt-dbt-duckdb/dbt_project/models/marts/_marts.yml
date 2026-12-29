@@ -1,0 +1,25 @@
+version: 2
+models:
+  - name: dim_policy
+    description: SCD Type 2 policy dimension.
+    columns:
+      - name: policy_key
+        data_tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+  - name: fct_claims
+    description: One row per claim with paid, reserve and incurred amounts.
+    columns:
+      - name: claim_id
+        data_tests: [unique, not_null]
+      - name: policy_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_policy')
+                field: policy_key
+  - name: mart_loss_ratio_by_line
+    description: Loss ratio by line of business and state.

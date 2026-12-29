@@ -1,0 +1,9 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    description: CSV files landed as VARCHAR by ingestion/load_raw.py
+    tables:
+      - name: policies
+      - name: claims
+      - name: payments
